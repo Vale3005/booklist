@@ -6,17 +6,17 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
 const endPoint = "http://localhost:8000/api/books/details";
-const endPoint2 = "http://localhost:8000/api/books"; // NUOVO
+const endPoint2 = "http://localhost:8000/api/books"; 
 
 export default function PaginaLibro() {
   const { olid } = useParams();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [errore, setErrore] = useState("");
-  const [messaggio, setMessaggio] = useState(""); // NUOVO
+  const [messaggio, setMessaggio] = useState(""); 
   const [libro, setLibro] = useState(null);
 
-  // NUOVO
+
   async function aggiungi(libro, status) {
     setLoading(true);
     setErrore("");

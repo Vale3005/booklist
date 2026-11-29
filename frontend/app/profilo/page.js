@@ -15,11 +15,9 @@ export default function Profilo() {
   const [letture, setLetture] = useState([]);
   const [messaggio, setMessaggio] = useState("");
 
-  //per il contatore:
   const letti = letture.filter((lettura) => lettura.status === "read");
   const daLeggere = letture.filter((lettura) => lettura.status === "to_read");
 
-  //per la tab divisa:
   const [tabAttiva, setTabAttiva] = useState("read");
   const tabs = [
     { value: "read", label: "Letto" },
@@ -49,7 +47,6 @@ export default function Profilo() {
           return;
         }
 
-        // Altri errori (server, rete etc)
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}: ${res.statusText}`);
         }
@@ -67,12 +64,7 @@ export default function Profilo() {
   }, [router]);
 
   function rimuoviLettura(id) {
-    setLetture((prima) =>
-      prima.filter(
-        /*scarta elemento che ha un id diverso*/
-        (lettura) => lettura.id !== id,
-      ),
-    );
+    setLetture((prima) => prima.filter((lettura) => lettura.id !== id));
   }
 
   function aggiornaLettura(nuova) {
@@ -81,7 +73,7 @@ export default function Profilo() {
     );
   }
 
-   return (
+  return (
     <main className="mx-auto max-w-7xl px-4 py-10">
       <h1 className="mb-6 text-3xl font-bold text-primary">Il tuo profilo</h1>
 
@@ -103,7 +95,6 @@ export default function Profilo() {
         </div>
       )}
 
-      {/* Barra delle tab */}
       <div className="mt-6 flex gap-1 rounded-lg border border-stone-200 bg-white p-1">
         {tabs.map((tab) => (
           <button
@@ -129,7 +120,6 @@ export default function Profilo() {
         ))}
       </div>
 
-      {/* Lista filtrata in base alla tab attiva */}
       {!loading && visibili.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-stone-300 bg-white p-8 text-center text-sm text-stone-500">
           {tabAttiva === "read"

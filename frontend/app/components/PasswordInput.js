@@ -14,7 +14,7 @@ export default function PasswordInput(props) {
       className="pr-20"
     />
     <button
-      type="button" //va specificato perché sennò sarebbe submit
+      type="button" 
       onClick={() => setMostra(!mostra)}
       className="absolute right-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground hover:text-foreground"
       aria-label={mostra ? "Nascondi password" : "Mostra password"}

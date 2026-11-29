@@ -42,20 +42,18 @@ export default function ReadingForm({
         }),
       });
 
-      // Token scaduto o non valido: torna al login
       if (res.status === 401) {
         localStorage.removeItem("token");
         router.push("/login");
         return;
       }
 
-      // Altri errori (validazione, server, rete etc)
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      const data = await res.json(); // la PUT restituisce la lettura aggiornata
-      onAggiorna(data); // aggiorna la lista in page.js
+      const data = await res.json();
+      onAggiorna(data);
       setMessaggio("Salvato");
     } catch (err) {
       setErrore(err.message);
@@ -90,7 +88,7 @@ export default function ReadingForm({
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      onRimuovi(lettura.id); // toglie la lettura dalla lista in page.js (la DELETE non restituisce JSON)
+      onRimuovi(lettura.id);
     } catch (err) {
       setErrore(err.message);
     } finally {
@@ -122,26 +120,24 @@ export default function ReadingForm({
         }),
       });
 
-      // Token scaduto o non valido: torna al login
       if (res.status === 401) {
         localStorage.removeItem("token");
         router.push("/login");
         return;
       }
 
-      // Altri errori (validazione, server, rete etc)
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      const data = await res.json(); // la PUT restituisce la lettura aggiornata
-      onAggiorna(data); // aggiorna la lista in page.js
+      const data = await res.json();
+      onAggiorna(data);
     } catch (err) {
       setErrore(err.message);
     } finally {
       setLoading(false);
     }
-    
+
     onMessaggio(
       nuovoStato === "read"
         ? "Libro spostato in Letto"
@@ -149,9 +145,8 @@ export default function ReadingForm({
     );
   }
 
-   return (
+  return (
     <div className="space-y-2">
-      {/* Voto e recensione solo per i libri letti */}
       {lettura.status === "read" && (
         <>
           <Hearts value={voto} onChange={setVoto} />
@@ -176,7 +171,7 @@ export default function ReadingForm({
       )}
 
       <div className="flex gap-2">
-        {lettura.status === "read" ? ( //operatore ternario se è stato letto oppure no
+        {lettura.status === "read" ? (
           <Button
             type="button"
             size="sm"
@@ -199,7 +194,6 @@ export default function ReadingForm({
           </Button>
         )}
 
-        {/* Rimuovi c'è sempre, sia per Letti che per Da Leggere */}
         <Button
           type="button"
           size="sm"

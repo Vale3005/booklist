@@ -1,21 +1,15 @@
 "use client";
 
-//Valutazione da 1 a 5 cuori. Se `onChange` è assente è di sola lettura
-
 export default function Hearts({ value, onChange, size = "md" }) {
   const dimension = size === "sm" ? "text-base" : "text-2xl";
-  const interactive = typeof onChange === "function"; //se è una funzione è true:
-  // permette di evitare i cuori in sola lettura (perché onChange è undefined) quindi false 
-  // oppure di vedere la funzione e quindi renderlo true per quelli letti
+  const interactive = typeof onChange === "function";
 
   return (
     <div className={`flex items-center gap-1 ${dimension}`}>
       {[1, 2, 3, 4, 5].map((heart) => {
-        const filled = value !== null && heart <= value; //se c'è un voto e 
-        // il cuore si riempie se il numero è minore o = al voto 
+        const filled = value !== null && heart <= value;
 
-        if (!interactive) { //se è false restituisce span, non cliccabile, 
-        // con il cuore grigio se non è filled e rosso se è filled
+        if (!interactive) {
           return (
             <span
               key={heart}
@@ -27,12 +21,11 @@ export default function Hearts({ value, onChange, size = "md" }) {
           );
         }
 
-        return ( //se è true restituisce un button senza fare submit grazie al type
+        return (
           <button
             key={heart}
             type="button"
-            onClick={() => onChange(heart === value ? null : heart)} //deseleziona 
-            // un cuore selezionato
+            onClick={() => onChange(heart === value ? null : heart)}
             className={`transition hover:scale-110 ${
               filled ? "text-red-500" : "text-stone-300 hover:text-red-300"
             }`}

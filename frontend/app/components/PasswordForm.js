@@ -46,14 +46,12 @@ export default function PasswordForm() {
 
       const data = await res.json();
 
-      // Token scaduto o non valido: torna al login
       if (res.status === 401) {
         localStorage.removeItem("token");
         router.push("/login");
         return;
       }
 
-      // Errori di validazione
       if (res.status === 422) {
         if (data.errors) {
           setErrori(data.errors);
@@ -63,7 +61,6 @@ export default function PasswordForm() {
         return;
       }
 
-      // Altri errori (server, rete etc)
       if (!res.ok) {
         throw new Error(
           data.message || `HTTP ${res.status}: ${res.statusText}`,

@@ -33,7 +33,7 @@ export default function ForgotPassword() {
       const res = await fetch(endPoint, {
         method: "POST",
         headers: {
-          Accept: "application/json", //così per errori non reindirizza in laravel ma json
+          Accept: "application/json",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -43,18 +43,15 @@ export default function ForgotPassword() {
 
       const data = await res.json();
 
-      // Errori di validazione: Laravel manda { message, errors: { campo: [messaggi] } }
       if (res.status === 422) {
         setErrori(data.errors);
         return;
       }
 
-      // Altri errori (server, rete etc)
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      //backend risponde sempre con lo stesso messaggio, che l'email esista o no
       setMessaggio(data.message);
       setEmail("");
     } catch (err) {
@@ -68,7 +65,9 @@ export default function ForgotPassword() {
     <div className="flex min-h-[80vh] items-center justify-center px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle className="text-2xl text-primary">Recupera password</CardTitle>
+          <CardTitle className="text-2xl text-primary">
+            Recupera password
+          </CardTitle>
         </CardHeader>
 
         <CardContent>

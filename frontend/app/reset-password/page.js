@@ -38,7 +38,7 @@ function ResetForm() {
       const res = await fetch(endPoint1, {
         method: "POST",
         headers: {
-          Accept: "application/json", //così per errori non reindirizza in laravel ma json
+          Accept: "application/json",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -51,13 +51,11 @@ function ResetForm() {
 
       const data = await res.json();
 
-      // Errori di validazione: Laravel manda { message, errors: { campo: [messaggi] } }
       if (res.status === 422) {
         setErrori(data.errors);
         return;
       }
 
-      // Altri errori (server, rete etc)
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
@@ -72,7 +70,6 @@ function ResetForm() {
     }
   }
 
-  // Se nell'indirizzo mancano token o email il form non ha senso
   if (!token || !email) {
     return (
       <div className="flex min-h-[80vh] items-center justify-center px-4 py-10">
@@ -82,8 +79,8 @@ function ResetForm() {
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              Il link per reimpostare la password non è completo. Richiedine
-              uno nuovo.
+              Il link per reimpostare la password non è completo. Richiedine uno
+              nuovo.
             </p>
           </CardContent>
           <CardFooter>
@@ -163,7 +160,6 @@ function ResetForm() {
                 )}
               </Button>
 
-              {/* Link scaduto o già usato: il backend lo segnala sul campo email */}
               {errori.email && (
                 <div className="rounded-lg border border-destructive/50 bg-destructive/10 p-3 text-sm text-destructive">
                   {errori.email[0]}{" "}

@@ -18,7 +18,7 @@ export default function Home() {
   const [messaggio, setMessaggio] = useState("");
   const [ricerca, setRicerca] = useState("");
   const [libri, setLibri] = useState([]);
-  const [cercato, setCercato] = useState(false); // true quando c'è una ricerca attiva
+  const [cercato, setCercato] = useState(false); 
 
   async function aggiungi(libro, status) {
     setLoading(true);
@@ -81,15 +81,15 @@ export default function Home() {
 
     if (ricerca.trim() === "") {
       setLibri([]);
-      setCercato(false); // ricerca vuota: lo slider torna visibile
+      setCercato(false); 
       setErrore("");
       setMessaggio("");
-      sessionStorage.removeItem("ricerca"); //fa in modo che la ricerca venga eliminata oppure rimanga in questo caso si elimina
+      sessionStorage.removeItem("ricerca"); 
       sessionStorage.removeItem("libri");
       return;
     }
 
-    setCercato(true); // ricerca attiva: lo slider sparisce
+    setCercato(true);
     setLoading(true);
     setErrore("");
     setMessaggio("");
@@ -114,7 +114,7 @@ export default function Home() {
       if (res.status === 404) {
         setErrore("Nessun Libro Trovato");
         setLibri([]);
-        sessionStorage.removeItem("ricerca"); //così non si resetta la ricerca
+        sessionStorage.removeItem("ricerca"); 
         sessionStorage.removeItem("libri");
         return;
       }
@@ -125,8 +125,8 @@ export default function Home() {
 
       const data = await res.json();
       setLibri(data);
-      sessionStorage.setItem("ricerca", ricerca); //è come localStorage usato per il token, ma dura solo finché è aperta la scheda broswer, sopravvive ai campi pagina e ricaricamento, sparisce alla chiusura della scheda
-      sessionStorage.setItem("libri", JSON.stringify(data)); //si salva data e non libri perché è il valore aggiornato
+      sessionStorage.setItem("ricerca", ricerca); 
+      sessionStorage.setItem("libri", JSON.stringify(data)); 
     } catch (err) {
       setErrore(err.message);
     } finally {
@@ -146,9 +146,9 @@ export default function Home() {
     const libriSalvati = sessionStorage.getItem("libri");
 
     if (libriSalvati) {
-      setRicerca(ricercaSalvata || ""); // rimette nella barra il testo salvato
-      setLibri(JSON.parse(libriSalvati)); // riporta il testo ad una lista, altrimenti .map darebbe errore
-      setCercato(true); // tornando dalla pagina info lo slider resta nascosto
+      setRicerca(ricercaSalvata || ""); 
+      setLibri(JSON.parse(libriSalvati)); 
+      setCercato(true); 
     }
   }, []);
 

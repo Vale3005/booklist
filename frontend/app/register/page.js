@@ -18,7 +18,7 @@ import {
 const endPoint1 = "http://localhost:8000/api/register";
 
 export default function Register() {
-  const router = useRouter(); // reindirizza alla home dopo la registrazione
+  const router = useRouter(); 
   const [loading, setLoading] = useState(false);
   const [errore, setErrore] = useState("");
   const [errori, setErrori] = useState({});
@@ -37,7 +37,7 @@ export default function Register() {
       const res = await fetch(endPoint1, {
         method: "POST",
         headers: {
-          Accept: "application/json", //così per errori non reindirizza in laravel ma json
+          Accept: "application/json", 
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -50,18 +50,18 @@ export default function Register() {
 
       const data = await res.json();
 
-      // Errori di validazione: Laravel manda { message, errors: { campo: [messaggi] } }
+      
       if (res.status === 422) {
         setErrori(data.errors);
         return;
       }
 
-      // Altri errori (server, rete etc)
+      
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      // Se va bene salva il token e va alla home
+      
       localStorage.setItem("token", data.token);
       router.push("/");
     } catch (err) {

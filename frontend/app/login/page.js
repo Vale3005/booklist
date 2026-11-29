@@ -18,7 +18,7 @@ import {
 const endPoint1 = "http://localhost:8000/api/login";
 
 export default function Login() {
-  const router = useRouter(); // reindirizza alla home dopo login
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [errore, setErrore] = useState("");
   const [errori, setErrori] = useState({});
@@ -35,7 +35,7 @@ export default function Login() {
       const res = await fetch(endPoint1, {
         method: "POST",
         headers: {
-          Accept: "application/json", //così per errori non reindirizza in laravel ma json
+          Accept: "application/json",
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
@@ -46,24 +46,20 @@ export default function Login() {
 
       const data = await res.json();
 
-      // Errori di validazione: Laravel manda { message, errors: { campo: [messaggi] } }
       if (res.status === 422) {
         setErrori(data.errors);
         return;
       }
 
-      // Credenziali sbagliate: Laravel risponde 401
       if (res.status === 401) {
         setErrore("Credenziali non corrette");
         return;
       }
 
-      // Altri errori (server, rete etc)
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: ${res.statusText}`);
       }
 
-      // Se va bene salva il token e va alla home
       localStorage.setItem("token", data.token);
       router.push("/");
     } catch (err) {
@@ -96,7 +92,9 @@ export default function Login() {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <Label htmlFor="exampleInputPassword">Inserisci password:</Label>
+                <Label htmlFor="exampleInputPassword">
+                  Inserisci password:
+                </Label>
                 <Link
                   href="/forgot-password"
                   className="text-sm text-primary hover:underline"

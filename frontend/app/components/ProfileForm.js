@@ -15,8 +15,8 @@ export default function ProfileForm({ utente, onAggiorna }) {
   const [errore, setErrore] = useState("");
   const [errori, setErrori] = useState({});
   const [messaggio, setMessaggio] = useState("");
-  const [email, setEmail] = useState(utente.email); //parte da utenti esistenti
-  const [name, setName] = useState(utente.name); //parte da utenti esistenti
+  const [email, setEmail] = useState(utente.email);
+  const [name, setName] = useState(utente.name);
 
   async function salva(e) {
     e.preventDefault();
@@ -43,14 +43,12 @@ export default function ProfileForm({ utente, onAggiorna }) {
 
       const data = await res.json();
 
-      // Token scaduto o non valido: torna al login
       if (res.status === 401) {
         localStorage.removeItem("token");
         router.push("/login");
         return;
       }
 
-      // Errori di validazione (nome o email già usati, formato sbagliato...)
       if (res.status === 422) {
         if (data.errors) {
           setErrori(data.errors);
@@ -60,14 +58,13 @@ export default function ProfileForm({ utente, onAggiorna }) {
         return;
       }
 
-      // Altri errori (server, rete etc)
       if (!res.ok) {
         throw new Error(
           data.message || `HTTP ${res.status}: ${res.statusText}`,
         );
       }
 
-      onAggiorna(data); // la PUT restituisce l'utente aggiornato
+      onAggiorna(data);
       setMessaggio("Dati aggiornati");
     } catch (err) {
       setErrore(err.message);
@@ -115,7 +112,6 @@ export default function ProfileForm({ utente, onAggiorna }) {
             <Button type="submit" className="flex-1" disabled={loading}>
               {loading ? "Salvataggio..." : "Salva"}
             </Button>
-            
           </div>
 
           {errore && (

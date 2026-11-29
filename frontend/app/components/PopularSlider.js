@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 
-// ISBN di libri famosi: il browser carica le copertine direttamente da Open Library
 const ISBN = [
   "9780451524935", // 1984
   "9780547928227", // The Hobbit
@@ -64,7 +63,7 @@ export default function PopularSlider() {
                 loading="lazy"
                 className="aspect-[2/3] w-full rounded-md object-cover shadow-md"
                 onError={(e) => {
-                  // se la copertina non esiste, nasconde l'elemento
+                  // if cover does not exists hide 
                   e.currentTarget.parentElement.style.display = "none";
                 }}
               />

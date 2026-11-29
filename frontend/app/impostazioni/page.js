@@ -38,7 +38,7 @@ export default function Impostazioni() {
           return;
         }
 
-        // Altri errori (server, rete etc)
+       
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}: ${res.statusText}`);
         }
@@ -70,7 +70,6 @@ export default function Impostazioni() {
         </div>
       )}
 
-      {/* Controllo temporaneo: serve solo a vedere che i dati arrivano */}
       {utente && <ProfileForm utente={utente} onAggiorna={setUtente} />}
 
       <div className="mt-6">
