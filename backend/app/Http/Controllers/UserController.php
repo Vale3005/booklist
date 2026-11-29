@@ -31,7 +31,7 @@ class UserController extends Controller
 
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:255', 'not_regex:/@/', Rule::unique('users')->ignore($user->id)],
-            'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)], // Rule permette di non dire che è già in uso sia email che name 
+            'email' => ['sometimes', 'required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
         ]);
 
         $user->update($validated);
@@ -48,8 +48,10 @@ class UserController extends Controller
 
         $user = $request->user();
 
-        if (!Hash::check($validated['current_password'], /* check fa il controllo della password attuale*/ 
-        $user->password)) {
+        if (!Hash::check(
+            $validated['current_password'],
+            $user->password
+        )) {
             return response()->json([
                 'message' => 'Credenziali non valide'
             ], 422);

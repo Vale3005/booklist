@@ -41,15 +41,14 @@ class AuthController extends Controller
 
         $user = User::where('name', $validated['login'])
             ->orWhere('email', $validated['login'])
-            ->first(); //controlla sia email 
-        // che nome utente
+            ->first();
         if (!$user || !Hash::check($validated['password'], $user->password)) {
             return response()->json([
                 'message' => 'Credenziali non valide'
             ], 401);
         }
 
-        $token = $user->createToken('booklist')->plainTextToken; 
+        $token = $user->createToken('booklist')->plainTextToken;
         return response()->json([
             'user' => $user,
             'token' => $token,

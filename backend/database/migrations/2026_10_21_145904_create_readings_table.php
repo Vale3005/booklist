@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('readings', function (Blueprint $table) {
             $table->id();
-            #costrained collega le tabelle esterne
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete(); #cascade elimina letture se utente o libro vengono cancellati
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('book_id')->constrained()->cascadeOnDelete();
             $table->enum('status', ['to_read', 'reading', 'read'])->default('to_read');
             $table->unsignedTinyInteger('rating')->nullable();

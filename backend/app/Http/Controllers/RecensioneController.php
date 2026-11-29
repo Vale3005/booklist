@@ -15,7 +15,6 @@ class RecensioneController extends Controller
             'mood'   => 'required|string|max:100',
         ]);
 
-        // subito dopo la validazione: se la richiesta esiste già, non richiamo Deepseek
 
         $roleSystem = "Sei un esperto internazionale di libri, parli in italiano. 
         Rispondi SOLO con un JSON valido, senza testo prima o dopo e senza backtick,

@@ -13,14 +13,12 @@ return new class extends Migration
     {
         Schema::create('books', function (Blueprint $table) {
             $table->id();
-            #chiave per vedere se libro esiste già nel database
             $table->string('open_library_key')->unique();
-            $table->string('title'); 
-            $table->string('author'); 
-            $table->string('genre')->nullable(); 
+            $table->string('title');
+            $table->string('author');
+            $table->string('genre')->nullable();
             $table->text('summary')->nullable();
             $table->unsignedSmallInteger('publication_year')->nullable();
-            #immagine di copertina se c'è: 
             $table->string('cover_url')->nullable();
             $table->timestamps();
         });

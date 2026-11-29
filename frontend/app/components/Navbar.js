@@ -76,7 +76,7 @@ export default function Navbar() {
           </Button>
         </div>
 
-        {/* Bottone hamburger (solo telefono) */}
+        {/* Phone only burger button */}
         <button
           className="text-2xl md:hidden"
           onClick={() => setAperto(!aperto)}
@@ -86,7 +86,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Menu telefono */}
+      {/* Phone menu */}
       {aperto && (
         <div className="flex flex-col gap-4 border-t px-4 py-4 md:hidden">
           <Link href="/" className={`${linkClass} text-lg`}>

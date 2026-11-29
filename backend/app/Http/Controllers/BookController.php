@@ -46,7 +46,7 @@ class BookController extends Controller
 
         $key = $validated['open_library_key'];
 
-        // Controllo che il libro esista davvero su Open Library
+
         $response = Http::withHeaders(['User-Agent' => 'Booklist/1.0'])
             ->timeout(20)
             ->get("https://openlibrary.org{$key}.json");
@@ -55,10 +55,10 @@ class BookController extends Controller
             return response()->json(['error' => 'Book not found'], 404);
         }
 
-        // Cerco se il libro è già nel db
+
         $book = Book::where('open_library_key', $key)->first();
 
-        // Se non c'è lo creo
+
         if (!$book) {
             $book = new Book();
             $book->open_library_key = $key;
@@ -68,7 +68,7 @@ class BookController extends Controller
             $book->save();
         }
 
-        // Controllo che l'utente non lo abbia già nella lista
+        // if user already in list 
         $exists = Reading::where('user_id', $request->user()->id)
             ->where('book_id', $book->id)
             ->exists();
@@ -77,7 +77,7 @@ class BookController extends Controller
             return response()->json(['error' => 'Il libro esiste già nella lista'], 409);
         }
 
-        // Creo la lettura che collega utente e libro
+
         $reading = new Reading();
         $reading->user_id = $request->user()->id;
         $reading->book_id = $book->id;
@@ -208,7 +208,7 @@ class BookController extends Controller
             ->timeout(20)
             ->get('https://openlibrary.org/search.json', [
                 'q' => $q,
-                'limit' => 10, //mostra 10 risultati
+                'limit' => 10,
                 'fields' => 'key,title,author_name,cover_i',
             ]);
 
@@ -257,19 +257,19 @@ class BookController extends Controller
 
         $data = $response->json();
 
-        // La trama può essere una stringa oppure un array con 'value'
+
         $description = $data['description'] ?? null;
         if (is_array($description)) {
             $description = $description['value'] ?? null;
         }
 
-        // La copertina è un numero, l'URL si costruisce come in search
+
         $cover = null;
         if (isset($data['covers'][0]) && $data['covers'][0] > 0) {
             $cover = "https://covers.openlibrary.org/b/id/{$data['covers'][0]}-L.jpg";
         }
 
-        // parte da autore sconosciuto e cambia solo se tutti i passaggi vanno a buon fine
+
         $author = 'Autore sconosciuto';
         if (isset($data['authors'][0]['author']['key'])) {
             $authorKey = $data['authors'][0]['author']['key'];
